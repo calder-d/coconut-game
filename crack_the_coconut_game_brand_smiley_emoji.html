@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crack the Coconut – Hire Calder 🙂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --brand-primary: #20B486;
+      --brand-light: #E8F8F4;
+      --coconut-brown: #7b4b27;
+      --coconut-dark: #4b2b14;
+    }
+
+    body {
+      margin:0; padding:0;
+      font-family: system-ui, sans-serif;
+      background: var(--brand-light);
+      display:flex; justify-content:center; align-items:center;
+      height:100vh;
+    }
+
+    #coconut {
+      position:relative;
+      width:190px; height:190px;
+      cursor:pointer; user-select:none;
+    }
+
+    .shell {
+      position:absolute; top:12px;
+      width:166px; height:166px;
+      border-radius:50%;
+      background:radial-gradient(circle at 25% 25%, #c28a55 0, #8f5a31 38%, var(--coconut-brown) 60%, var(--coconut-dark) 100%);
+      box-shadow:0 10px 22px rgba(0,0,0,.35);
+      transition:transform .4s ease;
+      overflow:hidden;
+    }
+
+    .shell-left { left:12px; transform-origin:60% 50%; }
+    .shell-right { right:12px; transform-origin:40% 50%; }
+
+    .fibers { position:absolute; inset:0; opacity:.45; }
+    .fiber-line {
+      position:absolute; width:1px; height:34px;
+      background:rgba(24,12,4,0.45); border-radius:999px;
+    }
+    .fiber-line:nth-child(1){ left:32%; top:8%; transform:rotate(18deg);}
+    .fiber-line:nth-child(2){ left:60%; top:6%; transform:rotate(-16deg);}
+    .fiber-line:nth-child(3){ left:20%; top:30%; transform:rotate(-9deg);}
+    .fiber-line:nth-child(4){ left:72%; top:28%; transform:rotate(11deg);}
+    .fiber-line:nth-child(5){ left:40%; top:46%; transform:rotate(4deg);}
+    .fiber-line:nth-child(6){ left:55%; top:52%; transform:rotate(-7deg);}
+    .fiber-line:nth-child(7){ left:30%; top:68%; transform:rotate(-14deg);}
+    .fiber-line:nth-child(8){ left:68%; top:70%; transform:rotate(8deg);}
+
+    .inner {
+      position:absolute;
+      inset:38px;
+      border-radius:50%;
+      background:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:700;
+      font-size:18px;
+      color:var(--brand-primary);
+      opacity:0; transform:scale(.7);
+      transition:opacity .35s ease, transform .35s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.22);
+      line-height:1.2;
+    }
+
+    .open .shell-left { transform:translateX(-42px) rotate(-22deg); }
+    .open .shell-right { transform:translateX(42px) rotate(22deg); }
+    .open .inner { opacity:1; transform:scale(1); }
+  </style>
+</head>
+<body>
+
+  <div id="coconut">
+    <div class="shell shell-left">
+      <div class="fibers">
+        <div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div>
+        <div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div>
+      </div>
+    </div>
+
+    <div class="shell shell-right">
+      <div class="fibers">
+        <div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div>
+        <div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div><div class="fiber-line"></div>
+      </div>
+    </div>
+
+    <div class="inner">
+      Hire Calder 🙂🥥
+    </div>
+  </div>
+
+  <script>
+    const coconut = document.getElementById('coconut');
+    let clicks = 0;
+
+    coconut.addEventListener('click', () => {
+      clicks++;
+      if (clicks >= 4) {
+        coconut.classList.add('open');
+      }
+    });
+  </script>
+
+</body>
+</html>
